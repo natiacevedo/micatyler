@@ -5,3 +5,14 @@ window.addEventListener('load', () => {
     console.log('Autoplay bloqueado, espera interacción');
   });
 });
+
+/* Modal */
+const modals = document.querySelectorAll('.modal');
+  modals.forEach(modal => {
+    modal.addEventListener('hidden.bs.modal', () => {
+      const iframe = modal.querySelector('iframe');
+      if (iframe) {
+        iframe.src = iframe.src;
+      }
+    });
+  });
